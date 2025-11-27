@@ -1,3 +1,5 @@
+import eventlet
+eventlet.monkey_patch()
 from flask import Flask
 from flask_jwt_extended import JWTManager
 from flask_bcrypt import Bcrypt
@@ -8,7 +10,7 @@ from routes.driver_routes import driver_routes
 from routes.admin_routes import admin_routes  # ⬅️ add this import
 from routes.socket_routes import socketio  # ✅ Import SocketIO instance
 
-# import eventlet
+import eventlet
 from flask import render_template
 # eventlet.monkey_patch()  # ✅ allows eventlet to manage sockets
 app = Flask(__name__)
@@ -43,4 +45,5 @@ if __name__ == '__main__':
     # socketio.init_app(app)
     # socketio.run(app, debug=True)
     socketio.init_app(app)
+    # eventlet.monkey_patch()
     socketio.run(app, port=5000, debug=True)

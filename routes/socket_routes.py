@@ -1,3 +1,4 @@
+from flask import request
 from flask_socketio import SocketIO
 import time
 import numpy as np
@@ -7,7 +8,7 @@ import paho.mqtt.client as mqtt
 import json
 import math
 
-socketio = SocketIO(cors_allowed_origins="*")
+socketio = SocketIO(cors_allowed_origins="*",async_mode="eventlet")
 
 # --------------------------------------
 # MQTT Setup
@@ -75,6 +76,8 @@ def get_compass_direction(bearing):
 @socketio.on("connect")
 def handle_connect():
     print("✅ Client connected")
+    print("Transport:", request.args.get('transport'))
+    print("SID:", request.sid)
 
 @socketio.on("disconnect")
 def handle_disconnect():

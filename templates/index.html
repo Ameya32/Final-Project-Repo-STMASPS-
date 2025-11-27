@@ -1,8 +1,69 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>Simulated Ambulance Journey</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #f5f6f8;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    /* Center title */
+    h2 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 40px;
+    }
+
+    /* Make ONLY the button a card */
+    #startBtn {
+      display: block;
+      margin: auto;
+      padding: 18px 50px;
+      background: #e53935;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+      transition: 0.2s ease;
+    }
+
+    /* Hover effect */
+    #startBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Log list style */
+    #log {
+      margin-top: 40px;
+      padding: 0;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Each log item */
+    #log li {
+      list-style: none;
+      background: #fff;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+
 </head>
+
 <body>
   <h2>Simulated Journey (Approaching → Passing → Leaving Signal)</h2>
   <button id="startBtn">Start Simulation</button>
@@ -10,7 +71,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
   <script>
-    const socket = io();
+const socket = io("http://127.0.0.1:5000", {
+  transports: ["websocket"]
+});
     const log = document.getElementById("log");
 
     // 🚑 New Journey Data (East ↔ West across s101)
@@ -135,6 +198,7 @@
     });
   </script>
 </body>
+
 </html>
 
 <!-- <!DOCTYPE html>
